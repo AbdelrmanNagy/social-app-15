@@ -8,7 +8,7 @@ const jwtSecrets = envconfig.jwt || {}
 
 type JWTPayload = Record<string, any>
 
-class TokenService {
+export class TokenService {
     generateToken(payload: JWTPayload | string | Buffer, secret: string, options?: SignOptions) {
         return jwt.sign(payload as any, secret, options)
     }

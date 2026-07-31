@@ -4,7 +4,7 @@ import { envconfig } from "../../config/index.js";
 
 const encryptionEnv = envconfig.encryption;
 
-class SecurityService {
+export class SecurityService {
   encryptionKey = Buffer.from(encryptionEnv.ENCRYPTION_KEY, 'hex');
 
   encrypt(plainText: string): string {
@@ -16,7 +16,11 @@ class SecurityService {
   }
 
   decrypt(inputCipher: string): string {
-    const [iv, encryptedData] = inputCipher.split(':');
+    const parts = inputCipher.split(':');
+    if (parts.length !== 2) {
+      throw new Error('Invalid cipher payload');
+    }
+    const [iv, encryptedData] = parts as [string, string];
     const bufferedIv = Buffer.from(iv, 'hex');
     const decripher = crypto.createDecipheriv('aes-256-cbc', this.encryptionKey, bufferedIv);
     let decrypted = decripher.update(encryptedData, 'hex', 'utf-8');

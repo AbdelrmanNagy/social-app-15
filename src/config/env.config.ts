@@ -9,7 +9,7 @@ config({
 
 const envconfig={
     app:{
-        port:process.env.PORT ?? 3000,
+        port:Number(process.env.PORT ?? 3000),
         NodeEnv:process.env.NODE_ENV ?? 'dev'
     },
     database:{
@@ -17,32 +17,27 @@ const envconfig={
 
     },
     encryption:{
-        ENCRYPTION_KEY:process.env.ENC_KEY??'encryption_key_9834h3@',
-        IV_LENTH:process.env.EVC_IV_LENGTH
+        ENCRYPTION_KEY:process.env.ENC_KEY ?? 'encryption_key_9834h3@',
+        IV_LENGTH: process.env.EVC_IV_LENGTH ?? '16'
     },
     jwt:{
-        user:
-        {acesssignnature:process.env.JWT_ACCESS_SECRET_USER,
-            accessExpiration:process.env.JWT_ACCESS_EXP_USER,
-
-
-           refreshnature:process.env.JWT_ACCESS_REFRESH_USER,
-           refreshExpiration:process.env.JWT_REFRESH_EXP_USER,
-
-
+        user:{
+            accessSignature: process.env.JWT_ACCESS_SECRET_USER ?? 'default_user_access_secret',
+            accessExpiration: process.env.JWT_ACCESS_EXP_USER ?? '3600',
+            refreshSignature: process.env.JWT_ACCESS_REFRESH_USER ?? 'default_user_refresh_secret',
+            refreshExpiration: process.env.JWT_REFRESH_EXP_USER ?? '86400',
         },
-        admin:
-        {
-            acesssignnature:process.env.JWT_ACCESS_SECRET_ADMIN,
-            accessExpiration:process.env.JWT_ACCESS_EXP_ADMIN,
+        admin:{
+            accessSignature: process.env.JWT_ACCESS_SECRET_ADMIN ?? 'default_admin_access_secret',
+            accessExpiration: process.env.JWT_ACCESS_EXP_ADMIN ?? '3600',
 
 
 
 
 
 
-           refreshsignnature:process.env.JWT_ACCESS_REFRESH_ADMIN,
-           refreshExpiration:process.env.JWT_REFRESH_EXP_ADMIN,
+            refreshSignature: process.env.JWT_ACCESS_REFRESH_ADMIN ?? 'default_admin_refresh_secret',
+            refreshExpiration: process.env.JWT_REFRESH_EXP_ADMIN ?? '86400',
 
 
         }

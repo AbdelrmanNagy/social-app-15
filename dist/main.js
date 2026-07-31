@@ -1,10 +1,14 @@
 import express, {} from 'express';
 import envconfig from './config/env.config.js';
-import { authcontlloer, userController, postcontlloer, commentController } from './module/index.js';
+import { authcontlloer, userController, postcontlloer, commentController, } from './module/index.js';
 import { dbconnection } from './DB/db.connection.js';
 import { globalErrorHandler } from './middleware/index.js';
 const app = express();
-function initialzecontrollers(app) {
+function initializeCommonMiddlewares(app) {
+    // Initialize common middlewares here
+    app.use(express.json());
+}
+function initializeControllers(app) {
     app.use('/api/auth', authcontlloer);
     app.use('/api/user', userController);
     app.use('/api/post', postcontlloer);
@@ -22,13 +26,9 @@ function initialzecontrollers(app) {
         });
     });
 }
-app.use(globalErrorHandler);
-function initialzecommonmiddelewares(app) {
-    // Initialize common middlewares here
-    app.use(express.json());
-}
-initialzecommonmiddelewares(app);
-initialzecontrollers(app);
+initializeCommonMiddlewares(app);
+initializeControllers(app);
+// Error handler must be registered last, after all routes
 app.use(globalErrorHandler);
 await dbconnection();
 const port = envconfig.app.port;

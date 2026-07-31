@@ -26,8 +26,6 @@ const userSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    phoneNumber: String,
-    age: Number,
 }, {
     toJSON: { getters: true },
     toObject: { getters: true },
@@ -37,5 +35,46 @@ userSchema.virtual('fullName').get(function () {
     return this.firstName + ' ' + this.lastName;
 });
 const User = mongoose.models.User || mongoose.model('User', userSchema);
-export default User;
+// export default User;
+// const userschema = new Schema({
+//     firstName: {
+//         type: String,
+//         required: true,
+//         trim: true,
+//         minLength: [3, "first name must be at least 3 characters"],
+//         maxLength: [50, "first name must be at most 50 characters"]
+//     },
+//     lastName: {
+//         type: String,
+//         required: true,
+//         trim: true,
+//         minLength: [3, "last name must be at least 3 characters"],
+//         maxLength: [50, "last name must be at most 50 characters"]
+//     },
+//     email:{
+//         type:String,
+//         required:true,
+//         index:{
+//             name:"email_index",
+//             unique:true,
+//         }
+//     },
+//     password:{
+//         type:String,
+//         required:true,
+//     },
+//     role:{
+//         type:String,
+//         enum:Object.values(USER)
+//     },
+//     gender: {
+//         type: String,
+//         enum: Object.values(gendar)
+//     },
+//     status:{
+//         type:String,
+//         enum:Object.values(status)
+//     },
+//     phonenum: { type: String },
+// },
 //# sourceMappingURL=user.model.js.map

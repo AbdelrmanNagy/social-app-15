@@ -1,5 +1,2 @@
-import { Model } from "mongoose";
-import type { IUser } from "../../common/types/interface.types.js";
-declare const User: Model<IUser>;
-export default User;
+export {};
 //# sourceMappingURL=user.model.d.ts.map
